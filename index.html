@@ -3,34 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>For My Baby 💗</title>
+
+<!-- Font aesthetic -->
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
 
 <style>
 body {
   margin: 0;
-  font-family: "Comic Sans MS", cursive;
+  font-family: 'Quicksand', sans-serif;
   background: linear-gradient(#ffd6e7, #fff0f6);
-  overflow: hidden;
   text-align: center;
+  overflow-x: hidden;
 }
 
 /* Judul */
 h1 {
+  font-family: 'Pacifico', cursive;
   margin-top: 30px;
   color: #ff4fa3;
-  animation: float 2s infinite alternate;
-}
-
-@keyframes float {
-  from {transform: translateY(0);}
-  to {transform: translateY(-10px);}
 }
 
 /* Amplop */
 .envelope {
-  font-size: 120px;
+  font-size: 110px;
   cursor: pointer;
-  margin-top: 40px;
+  margin-top: 20px;
   transition: 0.3s;
 }
 
@@ -42,36 +41,36 @@ h1 {
 .card {
   display: none;
   background: white;
-  margin: 20px auto;
-  padding: 25px;
+  margin: 25px auto;
+  padding: 30px;
   border-radius: 25px;
-  max-width: 650px;
-  box-shadow: 0 10px 30px rgba(255,105,180,0.4);
-  animation: fade 1s;
-  max-height: 70vh;
-  overflow-y: auto;
+  max-width: 700px;
+  box-shadow: 0 10px 30px rgba(255,105,180,0.35);
+  line-height: 1.7;
+  font-size: 18px;
+  color: #444;
 }
 
-@keyframes fade {
-  from {opacity: 0; transform: scale(0.9);}
-  to {opacity: 1; transform: scale(1);}
+/* Area tombol */
+.buttons {
+  margin-top: 25px;
 }
 
 /* Tombol */
 button {
   background: #ff7bbf;
   border: none;
-  padding: 15px 25px;
+  padding: 14px 24px;
   font-size: 18px;
   border-radius: 20px;
   color: white;
   cursor: pointer;
-  margin: 15px;
+  margin: 10px;
   transition: 0.2s;
 }
 
 button:hover {
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
 /* Hati jatuh */
@@ -83,15 +82,7 @@ button:hover {
 }
 
 @keyframes fall {
-  to {transform: translateY(100vh); opacity: 0;}
-}
-
-/* Bunga */
-.flower {
-  position: fixed;
-  top: -10px;
-  font-size: 18px;
-  animation: fall linear forwards;
+  to { transform: translateY(100vh); opacity: 0; }
 }
 </style>
 </head>
@@ -124,51 +115,42 @@ untuk di hari valentine ini… aku cuma mau kita baikkan 🥺<br><br>
 
 <h2>Maafin aku ga? 🥺</h2>
 
-<button onclick="yes()">Iya 💗</button>
-<button id="noBtn" onmouseover="runAway()">Ngga 😈</button>
-
+<div class="buttons">
+  <button onclick="yes()">Iya 💗</button>
+  <button id="noBtn" onmouseover="runAway()">Ngga 😈</button>
 </div>
 
-<!-- Musik romantis -->
-<audio id="music" loop>
-  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b6d1b.mp3">
-</audio>
+</div>
 
 <script>
 
 function openLetter() {
   document.getElementById("letter").style.display = "block";
-  document.getElementById("music").play();
   rain();
 }
 
-/* Hati + bunga */
+/* Hujan hati */
 function rain() {
   setInterval(() => {
-    create("💗","heart");
-    create("🌸","flower");
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (3 + Math.random()*2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
   }, 300);
 }
 
-function create(emoji, cls) {
-  const el = document.createElement("div");
-  el.className = cls;
-  el.innerHTML = emoji;
-  el.style.left = Math.random() * 100 + "vw";
-  el.style.animationDuration = (3 + Math.random()*2) + "s";
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 5000);
-}
-
-/* Tombol YES */
+/* YES */
 function yes() {
   alert("YAYYY 💗💗 Aku janji bakal lebih baik 🥺");
 }
 
-/* Tombol NO kabur */
+/* NO kabur */
 function runAway() {
   const btn = document.getElementById("noBtn");
-  btn.style.position = "absolute";
+  btn.style.position = "fixed";
   btn.style.left = Math.random()*80 + "vw";
   btn.style.top = Math.random()*80 + "vh";
 }
